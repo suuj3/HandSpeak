@@ -6,10 +6,10 @@
 
     <link rel="stylesheet" href= "/static/global.css" />
     <link rel="stylesheet" href= "/static/index.css" />
-    <link
+    <!-- <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Libre Caslon Text:wght@400;600;700&display=swap"
-    />
+    /> -->
   </head>
   <body>
     <div class="desktop-1">
@@ -61,7 +61,6 @@
                     <a href="about" class="about">About</a>
                   </div>
                   <div class="rectangle-container">
-                    <a href="learn" class="learn">Learn</a>
                   </div>
                 </div>
               </div>
@@ -182,8 +181,7 @@
               </p>
               <p class="blank-line1">&nbsp;</p>
               <p class="become-a-part">
-                Become a part of this, which is spoken by more than 72 million
-                individuals.
+                Become a part of this, which is spoken by more than 72 million individuals.
               </p>
             </div>
           </div>
@@ -195,7 +193,7 @@
         </div>
         <section class="frame-wrapper3">
           <div class="rectangle-parent3">
-            <div class="frame-child4"><video id="video" autoplay src="/video_feed"></video></div>
+            <div class="frame-child4"><video id="video" autoplay></video></div>
             <div class="instance-wrapper">
               <div class="rectangle-parent4">
                 <div class="instance-child"></div>
@@ -248,27 +246,35 @@
       <div class="desktop-1-item"></div>
     </div>
     <script>
-      function toggleCamera() {
-          var button = document.querySelector('.get-started1');
-          var buttonText = button.textContent.trim();
-          var action = (buttonText === 'Start') ? 'start' : 'stop';
+     function toggleCamera() {
+    var button = document.querySelector('.get-started1');
+    var buttonText = button.textContent.trim();
+    var action = (buttonText === 'Start') ? 'start' : 'stop';
 
-          // Send AJAX request to Flask server
-          var xhr = new XMLHttpRequest();
-          xhr.open('POST', '/toggle_camera', true);
-          xhr.setRequestHeader('Content-Type', 'application/json');
-          xhr.onreadystatechange = function () {
-              if (xhr.readyState === 4 && xhr.status === 200) {
-                  if (action === 'start') {
-                      document.getElementById('video').src = '/video_feed';
-                  } else {
-                      document.getElementById('video').src = '';
-                  }
-                  button.textContent = (action === 'start') ? 'Stop' : 'Start';
-              }
-          };
-          xhr.send(JSON.stringify({ action: action }));
-      }
+    console.log('Action:', action);
+
+    // Send AJAX request to Flask server
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', '/toggle_camera', true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.onreadystatechange = function () {
+        console.log('Ready state:', xhr.readyState);
+        console.log('Status:', xhr.status);
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            console.log('Response:', xhr.responseText);
+            if (action === 'start') {
+                console.log('Setting video src to /video_feed');
+                document.getElementById('video').src = '/video_feed';
+            } else {
+                console.log('Clearing video src');
+                document.getElementById('video').src = '';
+            }
+            button.textContent = (action === 'start') ? 'Stop' : 'Start';
+        }
+    };
+    xhr.send(JSON.stringify({ action: action }));
+}
+
   </script>
   </body>
 </html>

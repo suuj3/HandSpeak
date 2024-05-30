@@ -1,4 +1,5 @@
 
+
 .desktop-1-child,
 .image-4-icon {
   width: 199.6px;
@@ -62,7 +63,6 @@
   color: inherit;
   text-decoration: none;
   position: relative;
-  line-height: 24px;
   font-weight: 600;
   display: inline-block;
   min-width: 81px;
@@ -247,17 +247,17 @@
   max-width: 100%;
 }
 .empowering-inclusion-wrapper {
-  align-self: stretch;
   display: flex;
+  padding-left: 80px;
   flex-direction: row;
   align-items: flex-start;
   justify-content: flex-start;
-  padding: 0 var(--padding-10xl) 0 var(--padding-lgi);
   box-sizing: border-box;
   max-width: 100%;
 }
 .sign-language-made {
   margin: 0;
+  padding-left: 70px;
   align-self: stretch;
   position: relative;
   font-size: 48px;
@@ -322,6 +322,7 @@
   z-index: 1;
 }
 .email-contact-instance-parent {
+  
   cursor: pointer;
   border: 0;
   padding: var(--padding-3xl) var(--padding-25xl) var(--padding-lgi);
@@ -598,6 +599,11 @@
   min-width: 601px;
   max-width: 100%;
 }
+
+.experience-real-time{
+  padding-left: 180px;
+}
+
 .experience-real-time,
 .frame-parent6 {
   flex-shrink: 0;
@@ -617,6 +623,7 @@
   font-family: var(--font-libre-caslon-text);
 }
 .experience-real-time {
+
   margin: 0;
   width: 938px;
   position: relative;

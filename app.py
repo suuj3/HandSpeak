@@ -1,4 +1,4 @@
-from flask import Flask, render_template, Response, request, jsonify, redirect, url_for
+from flask import Flask, render_template, Response, request, jsonify
 from keras.models import model_from_json
 import cv2
 import numpy as np
@@ -7,19 +7,19 @@ app = Flask(__name__)
 
 camera_started = False
 
-with open("model_architecture.json", "r") as json_file:
+with open("Model2.0\model20.json", "r") as json_file:
     model_json = json_file.read()
 model = model_from_json(model_json)
-
-model.load_weights("model.h5")
+model.load_weights("Model2.0\model20.h5")
 
 def extract_features(image):
-    image = cv2.resize(image, (50, 50))
+    image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)  # Convert image to grayscale
+    image = cv2.resize(image, (48, 48))  # Resize image to 48x48
     feature = np.array(image)
-    feature = feature.reshape(1, 50, 50, 3)
+    feature = feature.reshape(1, 48, 48, 1)
     return feature / 255.0
 
-label_names = ['A', 'B', 'C', 'D', 'E', 'F', 'I', 'L', 'O', 'V', 'W', 'Y', 'nothing']
+label_names = ['A', 'B', 'C', 'D', 'E', 'F', 'I', 'L', 'M', 'N', 'O', 'S', 'T', 'V', 'W', 'Y', 'nothing']
 
 cap = cv2.VideoCapture(0)
 
@@ -52,25 +52,27 @@ def gen_frames():
             yield (b'--frame\r\n'
                    b'Content-Type: image/jpeg\r\n\r\n' + frame + b'\r\n')
 
+
+
 @app.route('/')
 def index():
     return render_template('index.html')
+
 
 @app.route('/about')
 def about():
     return render_template('about.html')
 
-@app.route('/learn')
-def learn():
-    return render_template('learn.html')
-
 @app.route('/toggle_camera', methods=['POST'])
 def toggle_camera():
     global camera_started
-    action = request.json['action']
-    
+    try:
+        action = request.json['action']
+    except (TypeError, KeyError):
+        return jsonify(status='error', message='Invalid JSON or missing "action" key'), 400
+
     print(f"Received action: {action}")  # Debug statement
-    
+
     if action == 'start' and not camera_started:
         camera_started = True
         print("Camera started")  # Debug statement
@@ -79,7 +81,7 @@ def toggle_camera():
         camera_started = False
         print("Camera stopped")  # Debug statement
         return jsonify(status='stopped')
-    return jsonify(status='error'), 400
+    return jsonify(status='error', message='Invalid action or camera already in desired state'), 400
 
 @app.route('/video_feed')
 def video_feed():

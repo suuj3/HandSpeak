@@ -218,7 +218,7 @@
   margin: 0;
   width: 306px;
   position: relative;
-  font-size: inherit;
+  font-size: 50px;
   font-weight: 400;
   font-family: inherit;
   display: inline-block;
@@ -234,7 +234,7 @@
 }
 .image-6-icon {
   margin-left: -343px;
-  height: 663px;
+  height: 463px;
   width: 305px;
   object-fit: contain;
   flex-shrink: 0;
@@ -242,6 +242,8 @@
 }
 .a-vision-of,
 .image-6-icon {
+  padding-left: 20px;
+  font-size: 20px;
   position: relative;
 }
 .blank-line,
@@ -255,6 +257,8 @@
   display: block;
 }
 .we-are-passionate-container {
+  font-size: 20px;
+
   margin: 0;
   flex: 1;
   position: relative;
@@ -263,6 +267,7 @@
 }
 .a-vision-of-fostering-a-more-i-parent,
 .we-are-passionate-about-creati-wrapper {
+  font-size: 20px;
   align-self: stretch;
   display: flex;
   align-items: flex-start;
