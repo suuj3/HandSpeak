@@ -193,12 +193,15 @@
         </div>
         <section class="frame-wrapper3">
           <div class="rectangle-parent3">
-            <div class="frame-child4"><video id="video" autoplay></video></div>
+            <div class="frame-child4">
+              <video id="video" width = 800 autoplay></video>
+            </div>
+
             <div class="instance-wrapper">
               <div class="rectangle-parent4">
-                <div class="instance-child"></div>
-                <button class="get-started1" onclick="toggleCamera()">Start</button>
-              </div>
+                <button id="startButton" class="startButton"><b>Start</b></button>
+                <button id="stopButton" class="stopButton"><b>Stop</b></button>
+                <div id="prediction"></div>   </div>
             </div>
           </div>
         </section>
@@ -245,36 +248,53 @@
       </div>
       <div class="desktop-1-item"></div>
     </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+
     <script>
-     function toggleCamera() {
-    var button = document.querySelector('.get-started1');
-    var buttonText = button.textContent.trim();
-    var action = (buttonText === 'Start') ? 'start' : 'stop';
+        const video = document.getElementById('video');
+        const startButton = document.getElementById('startButton');
+        const stopButton = document.getElementById('stopButton');
+        let stream;
 
-    console.log('Action:', action);
-
-    // Send AJAX request to Flask server
-    var xhr = new XMLHttpRequest();
-    xhr.open('POST', '/toggle_camera', true);
-    xhr.setRequestHeader('Content-Type', 'application/json');
-    xhr.onreadystatechange = function () {
-        console.log('Ready state:', xhr.readyState);
-        console.log('Status:', xhr.status);
-        if (xhr.readyState === 4 && xhr.status === 200) {
-            console.log('Response:', xhr.responseText);
-            if (action === 'start') {
-                console.log('Setting video src to /video_feed');
-                document.getElementById('video').src = '/video_feed';
-            } else {
-                console.log('Clearing video src');
-                document.getElementById('video').src = '';
-            }
-            button.textContent = (action === 'start') ? 'Stop' : 'Start';
+        async function startVideo() {
+            stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            video.srcObject = stream;
+            video.play();
+            startPrediction();
         }
-    };
-    xhr.send(JSON.stringify({ action: action }));
-}
 
-  </script>
+        function stopVideo() {
+            stream.getTracks().forEach(track => track.stop());
+        }
+
+        startButton.addEventListener('click', startVideo);
+        stopButton.addEventListener('click', stopVideo);
+
+        function captureFrame() {
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const context = canvas.getContext('2d');
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            return canvas.toDataURL('image/jpeg');
+        }
+
+        function startPrediction() {
+            setInterval(async () => {
+                const frame = captureFrame();
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ image: frame })
+                });
+                const result = await response.json();
+                document.getElementById('prediction').innerText = `Prediction: ${result.label} (${result.accuracy.toFixed(2)}%)`;
+            }, 600); // Capture a frame every second
+        }
+    </script>
   </body>
 </html>

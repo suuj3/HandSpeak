@@ -313,6 +313,49 @@
   border-radius: var(--br-lgi);
   background-color: var(--color-goldenrod);
 }
+
+#video {
+  border: 1px solid orange;
+  width: 500px;
+  height: 600px;
+}
+#prediction {
+  padding-left: 30px;
+  font-size: 30px;
+  color: white;
+}
+
+#startButton, #stopButton {
+  border-radius: 30px;
+  padding-right: 50px;
+  background-color: rgb(255, 207, 79);
+  font-size: 20px;
+  font-family: var(--font-libre-caslon-text);
+  padding: 30px;
+  width: 200px;
+  height: 50px;
+  position: relative;
+}
+
+
+.startButton,
+.stopButton {
+  position: relative;
+  font-size: var(--font-size-5xl);
+  font-family: var(--font-libre-caslon-text);
+  color: var(--color-black);
+  text-align: center; /* Align text to the center */
+  z-index: 1;
+  width: 200px; /* Adjust width as needed */
+  height: 50px; /* Adjust height as needed */
+  cursor: pointer; /* Add pointer cursor */
+  display: flex; /* Use flexbox for centering */
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+}
+
+
+
 .get-started {
   position: relative;
   font-size: var(--font-size-5xl);
@@ -647,6 +690,8 @@
   align-self: stretch;
   flex: 1;
   position: relative;
+  margin-left: 100px;
+  width: 700px;
   border: 12px solid var(--color-goldenrod);
 }
 
@@ -671,14 +716,17 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
+  width: 600px;
 }
 
 .rectangle-parent4 {
   width: 100%;
+  padding-right: 40px;
+  padding: 200px;
   display: flex;
   flex-direction: column;
   align-items: center;
+
 }
 
 
@@ -729,6 +777,8 @@
   align-self: stretch;
   justify-content: center;
   padding: 0 var(--padding-xl) 0 23px;
+  font-family: var(--font-libre-caslon-text);
+
 }
 .rectangle-parent3 {
   align-self: stretch;
