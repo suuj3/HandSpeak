@@ -459,7 +459,6 @@
   align-items: flex-end;
   justify-content: flex-start;
   gap: 15px;
-  debug_commit: 1de1738;
 }
 .desktop-1-inner {
   width: 1353px;
@@ -577,7 +576,6 @@
   flex-direction: column;
   gap: var(--gap-21xl);
   flex-shrink: 0;
-  debug_commit: 1de1738;
 }
 .frame-section {
   align-self: stretch;
@@ -650,7 +648,6 @@
 .experience-real-time,
 .frame-parent6 {
   flex-shrink: 0;
-  debug_commit: 1de1738;
   max-width: 100%;
 }
 .frame-parent6 {
@@ -789,7 +786,6 @@
   justify-content: flex-start;
   gap: 38px;
   flex-shrink: 0;
-  debug_commit: 1de1738;
   max-width: 100%;
 }
 .frame-main,
@@ -818,7 +814,6 @@
   justify-content: flex-start;
   padding: 0 0 1137px var(--padding-xl);
   gap: 60px;
-  debug_commit: 1de1738;
   font-size: 40px;
   color: var(--color-wheat);
 }
@@ -936,7 +931,6 @@
 .rectangle-wrapper {
   position: relative;
   flex-shrink: 0;
-  debug_commit: 1de1738;
   z-index: 1;
 }
 .rectangle-wrapper {
@@ -992,7 +986,6 @@
   padding: 77px var(--padding-lg) var(--padding-3xl) 73px;
   gap: 50px;
   flex-shrink: 0;
-  debug_commit: 1de1738;
   max-width: 106%;
   font-size: var(--font-size-base);
 }
