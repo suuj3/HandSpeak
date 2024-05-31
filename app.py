@@ -29,7 +29,6 @@ def index():
 def about():
     return render_template('about.html')
 
-
 @app.route('/predict', methods=['POST'])
 def predict():
     data_url = request.json['image']
@@ -51,4 +50,5 @@ def predict():
     })
 
 if __name__ == '__main__':
+    # Run the app with Flask's built-in development server
     app.run(debug=True)
