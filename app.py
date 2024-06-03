@@ -7,16 +7,41 @@ import cv2
 app = Flask(__name__)
 
 # Load the machine learning model
-with open("Model2.0/model20.json", "r") as json_file:
+with open(r"Model2.1\model21.json", "r") as json_file:
     model_json = json_file.read()
 model = model_from_json(model_json)
-model.load_weights("Model2.0/model20.h5")
+model.load_weights(r"Model2.1\model21.h5")
 
-label_names = ['A', 'B', 'C', 'D', 'E', 'F', 'I', 'L', 'M', 'N', 'O', 'S', 'T', 'V', 'W', 'Y', 'nothing']
+label_names = ['A', 'B', 'C', 'D', 'E', 'F', 'I', 'L', 'O', 'V', 'W', 'Y', 'nothing']
+
+def add_background(image, bg_color=(255, 255, 255)):
+    # Ensure the image is in the correct format
+    if image.dtype != np.uint8:
+        image = cv2.convertScaleAbs(image)
+    
+    # Assuming the input image is grayscale with a single channel
+    if len(image.shape) == 3 and image.shape[2] == 1:
+        image = image.squeeze(-1)
+    
+    # Create a white background
+    background = np.ones_like(image) * 255
+    
+    # Convert the grayscale image to a binary mask
+    _, mask = cv2.threshold(image, 60, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    
+    # Invert the mask
+    mask_inv = cv2.bitwise_not(mask)
+    
+    # Extract the hand region and combine with the background
+    hand_region = cv2.bitwise_and(image, image, mask=mask)
+    combined = cv2.bitwise_or(hand_region, mask_inv)
+    
+    return combined
 
 def preprocess_frame(frame):
     frame = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)  # Convert image to grayscale
     frame = cv2.resize(frame, (48, 48))  # Resize image to 48x48
+    frame = add_background(frame)  # Add white background
     feature = np.array(frame)
     feature = feature.reshape(1, 48, 48, 1)
     return feature / 255.0
