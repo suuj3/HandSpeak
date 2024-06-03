@@ -3,14 +3,22 @@ import numpy as np
 from keras.models import model_from_json
 import base64
 import cv2
+import os
 
 app = Flask(__name__)
 
+
+# Get the directory of the current script (app.py)
+script_dir = os.path.dirname(os.path.abspath(__file__))
+
+# Construct the file path to the model JSON file
+model_json_path = os.path.join(script_dir, "Model2.1", "model21.json")
+
 # Load the machine learning model
-with open("Model2.1\model21.json", "r") as json_file:
+with open(model_json_path, "r") as json_file:
     model_json = json_file.read()
 model = model_from_json(model_json)
-model.load_weights("Model2.1\model21.h5")
+model.load_weights(os.path.join(script_dir, "Model2.1", "model21.h5"))
 
 label_names = ['A', 'B', 'C', 'D', 'E', 'F', 'I', 'L', 'O', 'V', 'W', 'Y', 'nothing']
 
