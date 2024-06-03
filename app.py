@@ -7,10 +7,10 @@ import cv2
 app = Flask(__name__)
 
 # Load the machine learning model
-with open(r"C:\Users\user\Desktop\HandSpeak\Hand Speak\Model2.1\model21.json", "r") as json_file:
+with open("Model2.1\model21.json", "r") as json_file:
     model_json = json_file.read()
 model = model_from_json(model_json)
-model.load_weights(r"C:\Users\user\Desktop\HandSpeak\Hand Speak\Model2.1\model21.h5")
+model.load_weights("Model2.1\model21.h5")
 
 label_names = ['A', 'B', 'C', 'D', 'E', 'F', 'I', 'L', 'O', 'V', 'W', 'Y', 'nothing']
 

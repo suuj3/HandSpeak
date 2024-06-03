@@ -4,7 +4,7 @@
 This project implements a real-time American Sign Language (ASL) detection system through a webcam feed. The system utilizes machine learning techniques to recognize hand gestures and translate them into corresponding text or actions.
 
 **Live Demo**
-Access the live Sign Language Detection Website here: Live Demo Link
+Access the live Sign Language Detection Website here: https://handspeak.onrender.com
 
 **Purpose**
 The primary objective of this project is to provide a user-friendly interface for real-time ASL detection, enabling communication for individuals who are deaf or hard of hearing, and also those wanting to learn sign language. The system aims to accurately interpret hand gestures and facilitate seamless interaction through the web interface.
