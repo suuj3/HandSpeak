@@ -29,7 +29,7 @@ def add_background(image, bg_color=(255, 255, 255)):
     
     # Assuming the input image is grayscale with a single channel
     if len(image.shape) == 3 and image.shape[2] == 1:
-        image = image.squeeze(-1)
+        image = image.squeeze(-2)
     
     # Create a white background
     background = np.ones_like(image) * 255
